@@ -1,7 +1,7 @@
 ---
 kind: agent-attribution
 schema_version: "1"
-policy_state: factory
+policy_state: project
 subject_signature_required: "true"
 model_trailer_required: "true"
 coauthor_trailer_required: "true"
@@ -9,61 +9,37 @@ coauthor_trailer_required: "true"
 
 # Agent attribution
 
-This file is the **active attribution owner for maintenance of the canonical foundation factory**.
-
-A generated child inherits this file only as bootstrap context. Birth must replace the factory policy with the user's accepted project policy before the child retires `BIRTH-CERT.md` or publishes its first persistent project commit.
-
 ## Subject signature
 
-Required: yes
+Required: yes, en los cambios hechos con IA.
 
-Meaning: registered logical agent identity/class.
+Meaning: el cambio se hizo con ayuda de un asistente de IA.
 
-Subject grammar: `type(scope): <signature> <imperative intent>`.
-
-The canonical factory retains UKLOK's established **🦉** marker for AIPAL CODEX work. A visible signature is a human scanning index; it does not replace machine-readable trailers.
+Subject grammar: `type(scope): IA intención en infinitivo`.
 
 ## Identity semantics
 
-- **Forge actor:** the authenticated account that publishes the Git object. For the current GitHub connector this is `aipal-agent`; it is transport identity, not proof of authorship.
-- **Git author:** use the house-provided `GFA_*` author identity in a Git-capable surface. The GitHub connector cannot currently set this field; do not claim that it did.
-- **Git committer:** use the house-provided `GFA_*` committer identity in a Git-capable surface. The GitHub connector cannot currently set this field; do not claim that it did.
-- **Logical agent:** use the stable registered agent ID associated with the subject signature.
-- **Model:** record the actual model/version/effort exposed by the current execution surface; never derive it from Git config or the forge actor.
-
-For ordinary factory maintenance, no `UKLOK-Session` trailer is required unless work is running inside a registered exchange session. Do not invent a session ID.
+- Forge actor: la cuenta de GitHub que publica el cambio.
+- Git author: el socio que pidió el cambio y responde por él.
+- Git committer: quien crea el commit; GitHub, si se hace desde su página web.
+- Logical agent: el asistente que preparó el cambio, según el registro de abajo.
+- Model: el modelo realmente usado, sin adivinarlo.
 
 ## Machine-readable trailers
 
-Every human/agent factory-maintenance commit using a registered agent signature must contain:
-
-- `Agent-ID: <registered logical agent ID>`
-- `Agent-Model: <observed provider/model[/effort]>`
-- `Agent-Signature: <registered signature>`
-- `Co-authored-by: <actual model display> <registered model mailbox>`
-
-When a registered exchange session exists, also preserve its accepted `UKLOK-Session` / `UKLOK-Agent` trailers as required by that session's protocol.
+- `Agent-ID: claude-code`
+- `Agent-Model:` modelo usado en ese cambio
+- `Agent-Signature: IA`
+- `Co-authored-by:` nombre del modelo y buzón del registro
 
 ## Registry
 
 | Signature | Agent ID | Co-author mailbox | Meaning |
 | --- | --- | --- | --- |
-| 🦉 | aipal-codex | aipal_codex@uklok.ai | AIPAL CODEX / OpenAI Codex-family execution |
+| IA | claude-code | noreply@anthropic.com | Claude Code |
 
-The model display remains run-specific. For this model family, use `AIPAL CODEX (<short observed model + effort>)`; do not freeze a model version in the registry.
-
-Future factory agents must be registered here through the normal reviewed repository path before their first persistent commit. Reusing an existing signature for another logical agent is a collision and must fail validation.
+Un asistente nuevo se registra aquí, con otra firma, antes de su primer cambio.
 
 ## Capability gaps
 
-The GitHub API execution surface used by this repository can create commit objects but does not expose explicit Git author/committer parameters.
-
-Therefore, on that surface:
-
-1. preserve the registered subject signature and machine-readable agent/model trailers;
-2. record the real model, not the authenticated GitHub account;
-3. do not claim Git author/committer compliance;
-4. use the house `GFA_*` / `git fix-author` mechanism only from a Git-capable environment where it is actually available;
-5. do not block an otherwise valid API-only factory commit solely because the API cannot set Git-object identities—the limitation must remain explicit.
-
-A generated child must replace this capability rule during birth if its execution environment or desired identity semantics differ.
+Si la herramienta no permite fijar el autor o quien crea el commit, se indica en la propuesta de cambio y se conservan la firma y los datos del modelo. Los controles de la plantilla piden firma en todos los commits; los hechos sin IA quedan pendientes de una regla propia.
