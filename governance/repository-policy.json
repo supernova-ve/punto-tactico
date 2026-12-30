@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "foundation_version": "0.4.0",
+  "foundation_version": "0.4.1",
   "repository": {
     "default_branch": "main",
     "is_template": true,

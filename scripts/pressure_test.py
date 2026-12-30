@@ -26,6 +26,12 @@ def main() -> int:
     pr = next(r["parameters"] for r in rules["rules"] if r["type"] == "pull_request")
     status = next(r["parameters"] for r in rules["rules"] if r["type"] == "required_status_checks")
 
+    # BIRTH-CERT.md is deleted at birth. Once the project is validly born,
+    # validate_birth_state owns the README/attribution checks instead.
+    cert_path = ROOT / "BIRTH-CERT.md"
+    born = birth_state == "born" and not birth_errors
+    cert = cert_path.read_text(encoding="utf-8") if cert_path.exists() else ""
+
     tests = {
         "idempotent": (
             has(bootstrap, "upsert_ruleset")
@@ -87,7 +93,7 @@ def main() -> int:
         "attribution_observability": (
             has(foundation, "Attribution as observability")
             and has(agents, "Attribution is observability")
-            and has((ROOT / "BIRTH-CERT.md").read_text(), ".agents/ATTRIBUTION.md")
+            and (born or has(cert, ".agents/ATTRIBUTION.md"))
             and has((ROOT / ".agents/skills/compose-commits/references/attribution.md").read_text(), "Agent-ID")
             and has((ROOT / ".agents/skills/compose-commits/references/attribution.md").read_text(), "Agent-Model")
             and has((ROOT / ".agents/skills/compose-commits/references/attribution.md").read_text(), "Agent-Signature")
@@ -105,8 +111,8 @@ def main() -> int:
         "navigable_landing": (
             has(foundation, "README as landing projection")
             and has(agents, "README is the landing projection")
-            and has((ROOT / "BIRTH-CERT.md").read_text(), "## Navigate")
-            and has((ROOT / "BIRTH-CERT.md").read_text(), "## Start here")
+            and (born or has(cert, "## Navigate"))
+            and (born or has(cert, "## Start here"))
         ),
         "auditable": (
             (ROOT / "PROVENANCE.md").exists()

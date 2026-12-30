@@ -2,17 +2,6 @@
 
 This repository carries a reusable **foundation contract**, not a project-specific worldview. The assigned issue or task owns the outcome. This file owns how work is shaped and verified here.
 
-<!-- foundation:birth-bootstrap:start -->
-## One-shot project birth
-
-If `BIRTH-CERT.md` exists, inspect it **before ordinary project work**.
-
-- On the canonical template repository `aipal-agent/ai-exchange`, the certificate is dormant scaffolding: do not execute or retire it.
-- On a generated child repository, its state machine determines whether birth must run, resume, or be treated as a conflicting reintroduction.
-- Successful birth removes this entire marked block together with the certificate. Do not preserve this block or its link elsewhere.
-
-<!-- foundation:birth-bootstrap:end -->
-
 ## Prompt entrypoint and re-entry
 
 If a user prompt links, selects, or quotes this file as its operating anchor, treat that anchor as **ignition**: apply this entrypoint before answering, inspect the assigned project/task context, and load only the applicable skills. The human should not have to restate the repository's mechanics.

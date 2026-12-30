@@ -1,13 +1,25 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from birth_state import validate_birth_state  # noqa: E402
 
 class FoundationMechanismTests(unittest.TestCase):
     def read(self, rel: str) -> str:
         return (ROOT / rel).read_text(encoding="utf-8")
+
+    def birth_certificate(self) -> str | None:
+        """Return the certificate, or None once the project is validly born."""
+        if (ROOT / "BIRTH-CERT.md").exists():
+            return self.read("BIRTH-CERT.md")
+        state, errors = validate_birth_state(ROOT)
+        self.assertEqual(("born", []), (state, errors))
+        return None
 
     def test_rejoin_is_a_discoverable_executable_mode(self):
         agents = self.read("AGENTS.md")
@@ -36,13 +48,14 @@ class FoundationMechanismTests(unittest.TestCase):
     def test_agent_attribution_remains_measurable(self):
         compose = self.read(".agents/skills/compose-commits/SKILL.md")
         reference = self.read(".agents/skills/compose-commits/references/attribution.md")
-        birth = self.read("BIRTH-CERT.md")
+        birth = self.birth_certificate()
         foundation = self.read("FOUNDATION.md")
         for marker in ("forge/OAuth actor", "Git author", "Git committer", "logical agent identity", "actual model identity", "compact subject signature"):
             self.assertIn(marker, compose)
         for marker in ("Agent-ID", "Agent-Model", "Agent-Signature", ".agents/ATTRIBUTION.md"):
             self.assertIn(marker, reference)
-            self.assertIn(marker, birth)
+            if birth is not None:
+                self.assertIn(marker, birth)
         self.assertIn("Attribution as observability", foundation)
 
     def test_core_skills_keep_operational_mechanisms(self):
@@ -77,7 +90,9 @@ class FoundationMechanismTests(unittest.TestCase):
         for marker in ("Characterize behavior before moving it", "Choose the smallest seam", "Prove parity", "Recompute from current reality"):
             self.assertIn(marker, recovery)
         self.assertIn("Intrinsic vs contextual ownership", own_less)
-        self.assertIn("first iteration includes software", self.read("BIRTH-CERT.md"))
+        birth = self.birth_certificate()
+        if birth is not None:
+            self.assertIn("first iteration includes software", birth)
 
     def test_repository_adapters_remain_conditional_not_deleted(self):
         index = self.read(".agents/skills/README.md")
