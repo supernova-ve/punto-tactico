@@ -2,6 +2,12 @@
 
 All notable changes to the foundation contract are recorded here. The format follows SemVer for `FOUNDATION_VERSION`.
 
+## [0.4.1] - 2026-12-29
+
+### Fixed
+
+- The pressure test and mechanism tests no longer require `BIRTH-CERT.md` after a valid birth deletes it. Before birth the certificate checks are unchanged.
+
 ## [0.4.0] - 2026-11-16
 
 ### Added
